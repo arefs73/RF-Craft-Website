@@ -89,13 +89,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
       });
-      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
       if (res.ok && String(data.success) === 'true') {
         setStatus('success');
       } else {
+        console.warn('Quote form not delivered:', res.status, data.message);
         setStatus('error');
       }
-    } catch {
+    } catch (err) {
+      console.warn('Quote form not delivered:', err);
       setStatus('error');
     }
   };
@@ -166,8 +168,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
 
           {/* Form */}
           <div className="lg:col-span-3 bg-stone-950 rounded-3xl border border-stone-800 p-6 sm:p-8">
-            {status === 'success' ? (
-              <div className="h-full flex flex-col items-center justify-center text-center gap-4 py-12" role="status">
+            {/* Both views stay mounted and are only shown/hidden: browser translators and extensions that
+                edit the page can otherwise make React crash (black page) when the form is swapped out. */}
+            <div
+              className={`${status === 'success' ? 'flex' : 'hidden'} h-full flex-col items-center justify-center text-center gap-4 py-12`}
+              role="status"
+              aria-live="polite"
+            >
                 <CheckCircle2 className="w-14 h-14 text-emerald-400" />
                 <h3 className="text-xl font-bold text-stone-100">{t.successTitle}</h3>
                 <p className="text-sm text-stone-400">{t.successText}</p>
@@ -179,11 +186,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
                   }}
                   className="mt-2 px-5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm font-bold"
                 >
-                  {t.newRequest}
+                  <span>{t.newRequest}</span>
                 </button>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
+              <form onSubmit={handleSubmit} className={`space-y-5 ${status === 'success' ? 'hidden' : ''}`}>
                 <h3 className="text-lg font-bold text-stone-100">{t.formTitle}</h3>
 
                 {/* Honeypot: hidden from people, bots fill it in */}
@@ -219,7 +225,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
                       required
                       dir="ltr"
                       autoComplete="tel"
-                      pattern="[0-9+()\-\s]{8,20}"
+                      pattern="[0-9+\(\)\-\s]{8,20}"
                       value={form.phone}
                       onChange={(e) => update('phone', e.target.value)}
                       placeholder={t.formPhonePh}
@@ -301,8 +307,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
                   </span>
                 </label>
 
-                {status === 'error' && (
-                  <div className="flex items-start gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-sm text-red-200" role="alert">
+                <div
+                  className={`${status === 'error' ? 'flex' : 'hidden'} items-start gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-sm text-red-200`}
+                  role="alert"
+                >
                     <AlertTriangle className="w-5 h-5 shrink-0 text-red-400" />
                     <div className="space-y-2">
                       <p>{t.errorText}</p>
@@ -313,31 +321,26 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
                         className="inline-flex items-center gap-2 font-bold text-emerald-300 hover:underline"
                       >
                         <MessageCircle className="w-4 h-4" />
-                        {t.whatsapp}
+                        <span>{t.whatsapp}</span>
                       </a>
                     </div>
                   </div>
-                )}
 
                 <button
                   type="submit"
                   disabled={status === 'sending'}
                   className="w-full py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 disabled:cursor-wait text-stone-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/20 transition-all flex items-center justify-center gap-2"
                 >
-                  {status === 'sending' ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                      {t.submitting}
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-5 h-5 rtl:-scale-x-100" />
-                      {t.formSubmit}
-                    </>
-                  )}
+                  <span className={`${status === 'sending' ? 'flex' : 'hidden'} items-center gap-2`}>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <span>{t.submitting}</span>
+                  </span>
+                  <span className={`${status === 'sending' ? 'hidden' : 'flex'} items-center gap-2`}>
+                    <Send className="w-5 h-5 rtl:-scale-x-100" />
+                    <span>{t.formSubmit}</span>
+                  </span>
                 </button>
               </form>
-            )}
           </div>
         </div>
       </div>
