@@ -1,129 +1,100 @@
-import React, { useState, useEffect } from 'react';
-import { Language } from './types';
+import React, { useEffect, useState } from 'react';
+import { Language, LANGUAGES } from './types';
+import { TRANSLATIONS } from './data/translations';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
 import { PortfolioSection } from './components/PortfolioSection';
-import { CostEstimator } from './components/CostEstimator';
 import { WhyUsSection } from './components/WhyUsSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
+import { ReviewsSection } from './components/ReviewsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { LightboxModal } from './components/LightboxModal';
+import { PrivacyModal } from './components/PrivacyModal';
+
+const STORAGE_KEY = 'rfcraft-lang';
+
+/** Picks the start language: ?lang= in the URL, then the saved choice, then the browser language. Default Dutch. */
+function detectLanguage(): Language {
+  const isLang = (v: string | null | undefined): v is Language =>
+    !!v && (LANGUAGES as string[]).includes(v);
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get('lang');
+    if (isLang(fromUrl)) return fromUrl;
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (isLang(saved)) return saved;
+  } catch {
+    /* storage can be unavailable; fall through */
+  }
+  const browser = (navigator.language || 'nl').slice(0, 2).toLowerCase();
+  if (browser === 'fa') return 'fa';
+  if (browser === 'nl') return 'nl';
+  return browser === 'en' ? 'en' : 'nl';
+}
 
 export default function App() {
-  const [lang, setLang] = useState<Language>('fa');
-  const [selectedServiceId, setSelectedServiceId] = useState<string>('renovation');
-  const [prefilledMessage, setPrefilledMessage] = useState<string>('');
-  const [prefilledArea, setPrefilledArea] = useState<string>('');
+  const [lang, setLang] = useState<Language>(detectLanguage);
+  const [selectedServiceId, setSelectedServiceId] = useState<string>('');
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [lightbox, setLightbox] = useState<{ imageUrl: string; title: string } | null>(null);
 
-  // Lightbox Modal state
-  const [lightboxState, setLightboxState] = useState<{
-    isOpen: boolean;
-    imageUrl: string;
-    title: string;
-  }>({
-    isOpen: false,
-    imageUrl: '',
-    title: '',
-  });
-
-  // Handle document element direction (RTL by default for Persian, LTR for English)
   useEffect(() => {
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
+    document.title = TRANSLATIONS[lang].meta.title;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      /* ignore */
+    }
   }, [lang]);
 
-  const handleLanguageChange = (newLang: Language) => {
-    setLang(newLang);
+  const scrollToContact = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleScrollToQuote = () => {
-    const contactEl = document.getElementById('contact');
-    contactEl?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const handleSelectServiceFromCard = (serviceId: string) => {
+  const handleSelectService = (serviceId: string) => {
     setSelectedServiceId(serviceId);
-    handleScrollToQuote();
+    scrollToContact();
   };
 
-  const handleApplyEstimateFromCalculator = (
-    serviceId: string,
-    areaSize: number,
-    estimateMsg: string
-  ) => {
-    setSelectedServiceId(serviceId);
-    setPrefilledArea(areaSize.toString());
-    setPrefilledMessage(estimateMsg);
-    handleScrollToQuote();
-  };
-
-  const handleOpenLightbox = (imageUrl: string, title: string) => {
-    setLightboxState({
-      isOpen: true,
-      imageUrl,
-      title,
-    });
-  };
+  const fontClass =
+    lang === 'fa'
+      ? "font-['Vazirmatn','Plus_Jakarta_Sans',sans-serif]"
+      : "font-['Plus_Jakarta_Sans','Vazirmatn',sans-serif]";
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 selection:bg-amber-500 selection:text-stone-950 font-['Vazirmatn','Plus_Jakarta_Sans',sans-serif]">
-      {/* Sticky Header Navigation */}
-      <Navbar
-        lang={lang}
-        onLanguageChange={handleLanguageChange}
-        onQuoteClick={handleScrollToQuote}
-      />
+    <div
+      className={`min-h-screen bg-stone-950 text-stone-100 selection:bg-amber-500 selection:text-stone-950 ${fontClass}`}
+    >
+      <Navbar lang={lang} onLanguageChange={setLang} onQuoteClick={scrollToContact} />
 
-      {/* Main Content Sections */}
       <main>
-        {/* Hero Section */}
-        <Hero lang={lang} onQuoteClick={handleScrollToQuote} />
-
-        {/* Services Section (6 Core Services) */}
-        <ServicesSection
-          lang={lang}
-          onSelectService={handleSelectServiceFromCard}
-        />
-
-        {/* Portfolio & Before/After Gallery Section */}
+        <Hero lang={lang} onQuoteClick={scrollToContact} />
+        <ServicesSection lang={lang} onSelectService={handleSelectService} />
         <PortfolioSection
           lang={lang}
-          onOpenLightbox={handleOpenLightbox}
+          onOpenLightbox={(imageUrl, title) => setLightbox({ imageUrl, title })}
         />
-
-        {/* Interactive Renovation Cost Estimator */}
-        <CostEstimator
-          lang={lang}
-          onApplyEstimate={handleApplyEstimateFromCalculator}
-        />
-
-        {/* Why Choose Us Section */}
         <WhyUsSection lang={lang} />
-
-        {/* Testimonials & Reviews */}
-        <TestimonialsSection lang={lang} />
-
-        {/* Contact & Quote Request Form */}
+        <ReviewsSection lang={lang} />
         <ContactSection
           lang={lang}
           preselectedServiceId={selectedServiceId}
-          prefilledMessage={prefilledMessage}
-          prefilledArea={prefilledArea}
+          onOpenPrivacy={() => setPrivacyOpen(true)}
         />
       </main>
 
-      {/* Footer */}
-      <Footer lang={lang} />
+      <Footer lang={lang} onOpenPrivacy={() => setPrivacyOpen(true)} />
 
-      {/* Lightbox Modal */}
       <LightboxModal
-        isOpen={lightboxState.isOpen}
-        imageUrl={lightboxState.imageUrl}
-        title={lightboxState.title}
-        onClose={() => setLightboxState({ isOpen: false, imageUrl: '', title: '' })}
+        isOpen={!!lightbox}
+        imageUrl={lightbox?.imageUrl ?? ''}
+        title={lightbox?.title ?? ''}
+        closeLabel={TRANSLATIONS[lang].privacy.close}
+        onClose={() => setLightbox(null)}
       />
+      <PrivacyModal lang={lang} isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
     </div>
   );
 }

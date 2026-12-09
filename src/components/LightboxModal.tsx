@@ -5,6 +5,7 @@ interface LightboxModalProps {
   isOpen: boolean;
   imageUrl: string;
   title: string;
+  closeLabel?: string;
   onClose: () => void;
 }
 
@@ -12,8 +13,16 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   isOpen,
   imageUrl,
   title,
+  closeLabel = 'Close',
   onClose,
 }) => {
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
@@ -28,6 +37,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         <div className="p-4 bg-stone-950 border-b border-stone-800 flex items-center justify-between">
           <h3 className="text-base font-bold text-stone-100">{title}</h3>
           <button
+            type="button"
+            aria-label={closeLabel}
             onClick={onClose}
             className="p-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white"
           >

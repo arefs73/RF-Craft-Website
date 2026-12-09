@@ -1,6 +1,5 @@
 {
-  "name": "RF Creation",
-  "description": "A luxury modern website for RF Creation (registered under KvK 99957922), specializing in civil engineering, home renovation, porcelain tiling, slab masonry, parquet, drywall ceilings, and architectural lighting with bilingual support (Persian & English).",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "RF Craft",
+  "description": "Website for RF Craft (KvK 99957922): interior renovation and small home jobs in Limburg and Eindhoven. Dutch, English and Persian.",
+  "requestFramePermissions": []
 }

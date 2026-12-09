@@ -1,53 +1,32 @@
-export type Language = 'fa' | 'en';
+export type Language = 'nl' | 'en' | 'fa';
+
+export const LANGUAGES: Language[] = ['nl', 'en', 'fa'];
+
+export type Localized = Record<Language, string>;
 
 export interface ServiceItem {
   id: string;
-  titleEn: string;
-  titleFa: string;
-  descEn: string;
-  descFa: string;
+  title: Localized;
+  desc: Localized;
+  features: Record<Language, string[]>;
   iconName: string;
-  featuresEn: string[];
-  featuresFa: string[];
   imageUrl: string;
-  estimatedPriceRangeFa: string;
-  estimatedPriceRangeEn: string;
 }
 
 export interface PortfolioItem {
   id: string;
-  titleEn: string;
-  titleFa: string;
-  category: 'all' | 'renovation' | 'tile' | 'stone' | 'flooring' | 'ceiling';
+  title: Localized;
+  description: Localized;
   beforeImage: string;
   afterImage: string;
-  descriptionEn: string;
-  descriptionFa: string;
-  durationEn: string;
-  durationFa: string;
-  locationEn: string;
-  locationFa: string;
-}
-
-export interface Testimonial {
-  id: string;
-  nameEn: string;
-  nameFa: string;
-  roleEn: string;
-  roleFa: string;
-  commentEn: string;
-  commentFa: string;
-  rating: number;
-  projectTypeEn: string;
-  projectTypeFa: string;
-  avatarUrl: string;
 }
 
 export interface QuoteFormData {
   name: string;
   phone: string;
+  email: string;
   serviceId: string;
   areaSize: string;
   message: string;
-  preferredDate?: string;
+  consent: boolean;
 }
