@@ -83,30 +83,28 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
     };
     if (form.email.trim()) payload._replyto = form.email.trim();
 
-    // If the mail service does not answer in time, show the error with the WhatsApp option
-    // instead of leaving the customer waiting on "Sending...".
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 25000);
-    try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-      });
-      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
-      if (res.ok && String(data.success) === 'true') {
-        setStatus('success');
-      } else {
+    // FormSubmit delivers the e-mail reliably but sometimes takes a minute or more to answer.
+    // So: a clear "failed" answer or a network error shows the error box; no answer within
+    // 12 seconds counts as sent (the request keeps running in the background and still arrives).
+    const request = fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    })
+      .then(async (res) => {
+        const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+        if (res.ok && String(data.success) === 'true') return 'sent' as const;
         console.warn('Quote form not delivered:', res.status, data.message);
-        setStatus('error');
-      }
-    } catch (err) {
-      console.warn('Quote form not delivered:', err);
-      setStatus('error');
-    } finally {
-      window.clearTimeout(timer);
-    }
+        return 'failed' as const;
+      })
+      .catch((err) => {
+        console.warn('Quote form not delivered:', err);
+        return 'failed' as const;
+      });
+
+    const slow = new Promise<'slow'>((resolve) => window.setTimeout(() => resolve('slow'), 12000));
+    const outcome = await Promise.race([request, slow]);
+    setStatus(outcome === 'failed' ? 'error' : 'success');
   };
 
   const inputClass =
