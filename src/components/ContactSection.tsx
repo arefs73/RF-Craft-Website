@@ -83,11 +83,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
     };
     if (form.email.trim()) payload._replyto = form.email.trim();
 
+    // If the mail service does not answer in time, show the error with the WhatsApp option
+    // instead of leaving the customer waiting on "Sending...".
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 25000);
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
       const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
       if (res.ok && String(data.success) === 'true') {
@@ -99,6 +104,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
     } catch (err) {
       console.warn('Quote form not delivered:', err);
       setStatus('error');
+    } finally {
+      window.clearTimeout(timer);
     }
   };
 
