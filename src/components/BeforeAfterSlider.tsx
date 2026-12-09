@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { Language } from '../types';
 import { TRANSLATIONS } from '../data/translations';
 import { MoveHorizontal, Sparkles } from 'lucide-react';
@@ -18,30 +18,19 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   title,
   description,
 }) => {
-  const [sliderPosition, setSliderPosition] = useState(50);
-  const [isDragging, setIsDragging] = useState(false);
+  const [position, setPosition] = useState(50);
+  const [dragging, setDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-
   const t = TRANSLATIONS[lang].beforeAfter;
+  const sampleTag = TRANSLATIONS[lang].portfolio.sampleTag;
 
-  const handleMove = useCallback((clientX: number) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = clientX - rect.left;
-    let percentage = (x / rect.width) * 100;
-    if (percentage < 0) percentage = 0;
-    if (percentage > 100) percentage = 100;
-    setSliderPosition(percentage);
+  const moveTo = useCallback((clientX: number) => {
+    const el = containerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setPosition(Math.min(100, Math.max(0, pct)));
   }, []);
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    handleMove(e.touches[0].clientX);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    handleMove(e.clientX);
-  };
 
   return (
     <div className="bg-stone-950 p-6 sm:p-8 rounded-3xl border border-stone-800 shadow-2xl space-y-6">
@@ -49,66 +38,72 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-bold mb-2">
             <Sparkles className="w-3 h-3" />
-            <span>{t.sectionBadge}</span>
+            <span>{t.badge}</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-bold text-stone-100">{title}</h3>
           <p className="text-xs sm:text-sm text-stone-400 mt-1">{description}</p>
         </div>
-
-        {/* Quick Instructions Badge */}
         <div className="text-xs text-stone-400 bg-stone-900 px-3 py-1.5 rounded-xl border border-stone-800 flex items-center gap-2 self-start sm:self-auto">
-          <MoveHorizontal className="w-4 h-4 text-amber-400 animate-pulse" />
-          <span>{lang === 'fa' ? 'اسلایدر را بکشید' : 'Drag slider left/right'}</span>
+          <MoveHorizontal className="w-4 h-4 text-amber-400" />
+          <span>{t.dragHint}</span>
         </div>
       </div>
 
-      {/* Interactive Before / After Image Container */}
+      {/* Always laid out left-to-right: BEFORE on the left, AFTER on the right. */}
       <div
         ref={containerRef}
+        dir="ltr"
         className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden select-none cursor-ew-resize touch-none border border-stone-800"
-        onMouseDown={() => setIsDragging(true)}
-        onMouseUp={() => setIsDragging(false)}
-        onMouseLeave={() => setIsDragging(false)}
-        onMouseMove={handleMouseMove}
-        onTouchMove={handleTouchMove}
+        onPointerDown={(e) => {
+          setDragging(true);
+          moveTo(e.clientX);
+        }}
+        onPointerUp={() => setDragging(false)}
+        onPointerLeave={() => setDragging(false)}
+        onPointerMove={(e) => dragging && moveTo(e.clientX)}
       >
-        {/* "AFTER" Image (Full background) */}
         <img
           src={afterImg}
-          alt="Renovated After"
+          alt={`${title} (${t.afterLabel})`}
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute top-4 right-4 rtl:right-4 rtl:left-auto ltr:left-auto ltr:right-4 bg-emerald-500/90 text-stone-950 font-black text-xs px-3 py-1 rounded-full shadow-lg backdrop-blur-md">
+        <img
+          src={beforeImg}
+          alt={`${title} (${t.beforeLabel})`}
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+          referrerPolicy="no-referrer"
+        />
+
+        <span className="absolute top-4 left-4 bg-stone-900/90 text-stone-200 font-black text-xs px-3 py-1 rounded-full border border-stone-700">
+          {t.beforeLabel}
+        </span>
+        <span className="absolute top-4 right-4 bg-emerald-500/90 text-stone-950 font-black text-xs px-3 py-1 rounded-full">
           {t.afterLabel}
-        </div>
+        </span>
+        <span className="absolute bottom-3 right-3 bg-stone-950/80 text-stone-300 text-[10px] font-semibold px-2 py-0.5 rounded-md">
+          {sampleTag}
+        </span>
 
-        {/* "BEFORE" Image (Clipped overlay) */}
         <div
-          className="absolute inset-0 overflow-hidden pointer-events-none"
-          style={{ width: `${sliderPosition}%` }}
+          className="absolute top-0 bottom-0 w-1 -ml-0.5 bg-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.8)] pointer-events-none"
+          style={{ left: `${position}%` }}
         >
-          <img
-            src={beforeImg}
-            alt="Original Before"
-            className="absolute inset-0 w-full h-full object-cover max-w-none pointer-events-none"
-            style={{ width: containerRef.current ? `${containerRef.current.offsetWidth}px` : '100%' }}
-            referrerPolicy="no-referrer"
-          />
-          <div className="absolute top-4 left-4 rtl:left-4 rtl:right-auto ltr:left-4 ltr:right-auto bg-stone-900/90 text-stone-200 font-black text-xs px-3 py-1 rounded-full shadow-lg backdrop-blur-md border border-stone-700">
-            {t.beforeLabel}
-          </div>
-        </div>
-
-        {/* Vertical Separator Line & Handle */}
-        <div
-          className="absolute top-0 bottom-0 w-1 bg-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.8)] pointer-events-none"
-          style={{ left: `${sliderPosition}%` }}
-        >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-amber-500 text-stone-950 font-bold shadow-2xl flex items-center justify-center border-2 border-stone-950">
+          <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-amber-500 text-stone-950 shadow-2xl flex items-center justify-center border-2 border-stone-950">
             <MoveHorizontal className="w-5 h-5" />
           </div>
         </div>
+
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={Math.round(position)}
+          onChange={(e) => setPosition(Number(e.target.value))}
+          aria-label={t.dragHint}
+          className="sr-only"
+        />
       </div>
     </div>
   );
