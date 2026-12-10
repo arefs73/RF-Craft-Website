@@ -245,6 +245,8 @@ const en = {
     contact: 'Contact',
     cta: 'Free quote',
     languageLabel: 'Language',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
   },
   hero: {
     badge: '18+ years of construction and renovation experience',
@@ -403,6 +405,8 @@ const nl: Dict = {
     contact: 'Contact',
     cta: 'Gratis offerte',
     languageLabel: 'Taal',
+    openMenu: 'Menu openen',
+    closeMenu: 'Menu sluiten',
   },
   hero: {
     badge: '18+ jaar ervaring in bouw en renovatie',
@@ -559,6 +563,8 @@ const fa: Dict = {
     contact: 'تماس',
     cta: 'برآورد هزینهٔ رایگان',
     languageLabel: 'زبان',
+    openMenu: 'باز کردن منو',
+    closeMenu: 'بستن منو',
   },
   hero: {
     badge: 'بیش از ۱۸ سال سابقهٔ کار ساختمانی و بازسازی',
