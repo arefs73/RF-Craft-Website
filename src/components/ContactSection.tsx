@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Language, QuoteFormData } from '../types';
 import { BUSINESS, FORM_ENDPOINT, SERVICES_DATA, TRANSLATIONS } from '../data/translations';
 import {
@@ -16,7 +16,8 @@ import {
 
 interface ContactSectionProps {
   lang: Language;
-  preselectedServiceId: string;
+  serviceId: string;
+  onServiceChange: (serviceId: string) => void;
   onOpenPrivacy: () => void;
 }
 
@@ -24,27 +25,24 @@ type Status = 'idle' | 'sending' | 'success' | 'error';
 
 const OTHER = 'other';
 
-const emptyForm = (serviceId: string): QuoteFormData => ({
+type QuoteDetails = Omit<QuoteFormData, 'serviceId'>;
+
+const emptyForm = (): QuoteDetails => ({
   name: '',
   phone: '',
   email: '',
-  serviceId: serviceId || '',
   areaSize: '',
   message: '',
   consent: false,
 });
 
-export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselectedServiceId, onOpenPrivacy }) => {
+export const ContactSection: React.FC<ContactSectionProps> = ({ lang, serviceId, onServiceChange, onOpenPrivacy }) => {
   const t = TRANSLATIONS[lang].contact;
-  const [form, setForm] = useState<QuoteFormData>(() => emptyForm(preselectedServiceId));
+  const [form, setForm] = useState<QuoteDetails>(emptyForm);
   const [honey, setHoney] = useState('');
   const [status, setStatus] = useState<Status>('idle');
 
-  useEffect(() => {
-    if (preselectedServiceId) setForm((f) => ({ ...f, serviceId: preselectedServiceId }));
-  }, [preselectedServiceId]);
-
-  const update = <K extends keyof QuoteFormData>(key: K, value: QuoteFormData[K]) =>
+  const update = <K extends keyof QuoteDetails>(key: K, value: QuoteDetails[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
 
   const serviceName = (id: string, l: Language) =>
@@ -54,7 +52,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
     const lines = [t.waGreeting];
     if (withDetails) {
       if (form.name) lines.push(`${t.waName}: ${form.name}`);
-      if (form.serviceId) lines.push(`${t.waService}: ${serviceName(form.serviceId, lang)}`);
+      if (serviceId) lines.push(`${t.waService}: ${serviceName(serviceId, lang)}`);
       if (form.areaSize) lines.push(`${t.waArea}: ${form.areaSize} m²`);
       if (form.message) lines.push(`${t.waMessage}: ${form.message}`);
     }
@@ -71,7 +69,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
       Name: form.name.trim(),
       Phone: form.phone.trim(),
       Email: form.email.trim() || '-',
-      Service: serviceName(form.serviceId, 'en'),
+      Service: serviceName(serviceId, 'en'),
       'Size (m²)': form.areaSize.trim() || '-',
       Message: form.message.trim(),
       'Website language': lang.toUpperCase(),
@@ -186,7 +184,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
                 <button
                   type="button"
                   onClick={() => {
-                    setForm(emptyForm(''));
+                    setForm(emptyForm());
+                    onServiceChange('');
                     setStatus('idle');
                   }}
                   className="mt-2 px-5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm font-bold"
@@ -258,8 +257,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preselecte
                     <select
                       id="f-service"
                       required
-                      value={form.serviceId}
-                      onChange={(e) => update('serviceId', e.target.value)}
+                      value={serviceId}
+                      onChange={(e) => onServiceChange(e.target.value)}
                       className={inputClass}
                     >
                       <option value="" disabled>—</option>

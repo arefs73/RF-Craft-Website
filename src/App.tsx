@@ -80,7 +80,8 @@ export default function App() {
         <ReviewsSection lang={lang} />
         <ContactSection
           lang={lang}
-          preselectedServiceId={selectedServiceId}
+          serviceId={selectedServiceId}
+          onServiceChange={setSelectedServiceId}
           onOpenPrivacy={() => setPrivacyOpen(true)}
         />
       </main>
