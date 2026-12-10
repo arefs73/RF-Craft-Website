@@ -77,28 +77,13 @@ export const Hero: React.FC<HeroProps> = ({ lang, onQuoteClick }) => {
 
           <div className="lg:col-span-5">
             <div className="flex aspect-[4/3] items-center justify-center">
-              <svg
-                role="img"
-                aria-label={BUSINESS.name}
-                viewBox="168 11 875 886"
-                className="h-full w-full max-w-[420px] overflow-visible drop-shadow-[0_3px_4px_rgba(0,0,0,0.7)]"
-              >
-                <defs>
-                  {/* The supplied JPEG contains a neutral checkerboard. Render only its blue/teal artwork. */}
-                  <filter id="rf-hero-alpha" colorInterpolationFilters="sRGB">
-                    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -6 0 6 0 -0.10" />
-                  </filter>
-                  <mask id="rf-hero-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="896" style={{ maskType: 'alpha' }}>
-                    <image href="/rf-craft-brand-mark.jpg" width="1200" height="896" filter="url(#rf-hero-alpha)" />
-                  </mask>
-                  <linearGradient id="rf-hero-color" x1="0%" y1="25%" x2="100%" y2="70%">
-                    <stop stopColor="#779eee" />
-                    <stop offset=".50" stopColor="#b3dfff" />
-                    <stop offset="1" stopColor="#60e9cd" />
-                  </linearGradient>
-                </defs>
-                <rect x="168" y="11" width="875" height="886" fill="url(#rf-hero-color)" mask="url(#rf-hero-mask)" />
-              </svg>
+              <img
+                src="/rf-craft-brand-mark.jpg"
+                alt={BUSINESS.name}
+                width={1200}
+                height={896}
+                className="h-full w-full object-contain"
+              />
             </div>
 
             <div className="grid grid-cols-3 gap-3 mt-4">
