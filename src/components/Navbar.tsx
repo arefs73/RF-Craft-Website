@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Language, LANGUAGES } from '../types';
 import { BUSINESS, LANGUAGE_LABELS, TRANSLATIONS } from '../data/translations';
-import { Phone, Hammer, Menu, X, ChevronRight, ShieldCheck } from 'lucide-react';
+import { Phone, Menu, X, ChevronRight, ShieldCheck } from 'lucide-react';
 
 interface NavbarProps {
   lang: Language;
@@ -76,9 +76,6 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onLanguageChange, onQuoteC
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-2 sm:gap-4">
           <a href="#home" className="flex min-w-0 items-center gap-2 sm:gap-3 group lg:shrink-0">
-            <div className="w-8 h-8 shrink-0 sm:w-10 sm:h-10 rounded-xl bg-amber-500 flex items-center justify-center text-stone-950 shadow-lg shadow-amber-500/20 group-hover:bg-amber-400 transition-colors">
-              <Hammer className="w-5 h-5" />
-            </div>
             <div className="min-w-0">
               <span className="block whitespace-nowrap text-lg font-extrabold text-stone-100 tracking-tight group-hover:text-amber-400 transition-colors">
                 {t.brandName}
