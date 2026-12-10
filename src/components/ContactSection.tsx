@@ -181,6 +181,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, serviceId,
                 <CheckCircle2 className="w-14 h-14 text-emerald-400" />
                 <h3 className="text-xl font-bold text-stone-100">{t.successTitle}</h3>
                 <p className="text-sm text-stone-400">{t.successText}</p>
+                <p className="max-w-md text-sm leading-relaxed text-stone-300">{t.successFollowUp}</p>
                 <button
                   type="button"
                   onClick={() => {
