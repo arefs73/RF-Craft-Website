@@ -78,10 +78,10 @@ export const Hero: React.FC<HeroProps> = ({ lang, onQuoteClick }) => {
           <div className="lg:col-span-5">
             <div className="flex aspect-[4/3] items-center justify-center">
               <img
-                src="/rf-craft-brand-mark.jpg"
+                src="/rf-craft-brand-mark.png"
                 alt={BUSINESS.name}
-                width={1200}
-                height={896}
+                width={1452}
+                height={1083}
                 className="h-full w-full object-contain"
               />
             </div>
