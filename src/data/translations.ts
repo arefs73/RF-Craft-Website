@@ -171,15 +171,15 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
   },
   {
     id: 'wallpaper',
-    beforeImage: '/projects/wallpaper-before.webp',
+    beforeImage: '/projects/wallpaper-before.webp?v=5d53400983',
     afterImage: '/projects/wallpaper-after.webp',
     portrait: true,
     showSampleTag: false,
     title: { nl: 'Behang aanbrengen', en: 'Wallpaper installation', fa: 'نصب کاغذدیواری' },
     description: {
-      nl: 'Van wandvoorbereiding naar een afgewerkte wand. Het nabeeld is een AI-visualisatie.',
-      en: 'From wall preparation to a finished look. The after image is an AI visualization.',
-      fa: 'از آماده‌سازی دیوار تا نمای نهایی. تصویر «بعد» با هوش مصنوعی ساخته شده است.',
+      nl: 'De beelden in deze vergelijking zijn gemaakt met AI.',
+      en: 'The images in this comparison were created with AI.',
+      fa: 'تصاویر این مقایسه با هوش مصنوعی آماده شده‌اند.',
     },
   },
   {
