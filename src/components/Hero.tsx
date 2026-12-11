@@ -1,7 +1,7 @@
 import React from 'react';
 import { Language } from '../types';
 import { BUSINESS, TRANSLATIONS } from '../data/translations';
-import { ArrowRight, PhoneCall, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, PhoneCall, ShieldCheck } from 'lucide-react';
 
 interface HeroProps {
   lang: Language;
@@ -31,18 +31,17 @@ export const Hero: React.FC<HeroProps> = ({ lang, onQuoteClick }) => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6 text-start">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-semibold backdrop-blur-md">
-              <Sparkles className="w-4 h-4" />
-              <span>{t.badge}</span>
+            <div className="[container-type:inline-size]">
+              <h1 className="flex flex-col items-start gap-2 text-[clamp(1.125rem,6.6cqw,3rem)] font-black tracking-tight leading-[1.15]">
+                <span className="bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 bg-clip-text text-transparent">
+                  {t.titleHighlight}
+                </span>
+                {' '}
+                <span className="text-[0.76em] font-semibold leading-tight text-stone-100">
+                  {t.titleRest}
+                </span>
+              </h1>
             </div>
-
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-stone-100 tracking-tight leading-[1.15]">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500">
-                {t.titleHighlight}
-              </span>{' '}
-              <br className="hidden sm:inline" />
-              <span className="text-stone-100">{t.titleRest}</span>
-            </h1>
 
             <p className="text-base sm:text-lg text-stone-300 leading-relaxed max-w-2xl">{t.subtitle}</p>
 
