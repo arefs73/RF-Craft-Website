@@ -170,6 +170,19 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     description: { nl: '', en: '', fa: '' },
   },
   {
+    id: 'wallpaper',
+    beforeImage: '/projects/wallpaper-before.webp',
+    afterImage: '/projects/wallpaper-after.webp',
+    portrait: true,
+    showSampleTag: false,
+    title: { nl: 'Behang aanbrengen', en: 'Wallpaper installation', fa: 'نصب کاغذدیواری' },
+    description: {
+      nl: 'Van wandvoorbereiding naar een afgewerkte wand. Het nabeeld is een AI-visualisatie.',
+      en: 'From wall preparation to a finished look. The after image is an AI visualization.',
+      fa: 'از آماده‌سازی دیوار تا نمای نهایی. تصویر «بعد» با هوش مصنوعی ساخته شده است.',
+    },
+  },
+  {
     id: 'p2',
     beforeImage:
       'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1200&q=80',

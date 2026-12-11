@@ -10,6 +10,7 @@ interface BeforeAfterSliderProps {
   title: string;
   description: string;
   showSampleTag?: boolean;
+  portrait?: boolean;
 }
 
 export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
@@ -19,6 +20,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   title,
   description,
   showSampleTag = true,
+  portrait = false,
 }) => {
   const [position, setPosition] = useState(50);
   const [dragging, setDragging] = useState(false);
@@ -55,7 +57,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
       <div
         ref={containerRef}
         dir="ltr"
-        className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden select-none cursor-ew-resize touch-none border border-stone-800"
+        className={`relative w-full rounded-2xl overflow-hidden select-none cursor-ew-resize touch-none border border-stone-800 ${portrait ? 'mx-auto max-w-[22.5rem] aspect-[9/16]' : 'aspect-[16/10] sm:aspect-[16/9]'}`}
         onPointerDown={(e) => {
           setDragging(true);
           moveTo(e.clientX);
