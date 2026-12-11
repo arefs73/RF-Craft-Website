@@ -163,15 +163,14 @@ export const SERVICES_DATA: ServiceItem[] = [
 export const PORTFOLIO_DATA: PortfolioItem[] = [
   {
     id: 'p1',
-    beforeImage:
-      'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=1200&q=80',
-    afterImage:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-    title: { nl: 'Woonkamer vernieuwen', en: 'Living room makeover', fa: 'نوسازی سالن پذیرایی' },
+    beforeImage: '/projects/parquet-before.webp',
+    afterImage: '/projects/parquet-after-visualization.webp',
+    imageDisclosure: { nl: 'Het nabeeld is een AI-visualisatie.', en: 'The after image is an AI visualization.', fa: 'تصویرِ «بعد» با هوش مصنوعی ساخته شده است.' },
+    title: { nl: 'Parketvloer vernieuwen', en: 'Parquet flooring', fa: 'نوسازی کف پارکت' },
     description: {
-      nl: 'Schilderwerk, plafond met verborgen verlichting en een nieuwe parketvloer.',
-      en: 'Painting, a ceiling with hidden lighting and a new parquet floor.',
-      fa: 'نقاشی، سقف با نور مخفی و کف پارکت جدید.',
+      nl: 'Vergelijk de bestaande vloer met een visualisatie van een warmere houtafwerking.',
+      en: 'Compare the existing floor with a visualization of a warmer wood finish.',
+      fa: 'کف قبلی را با تصویری از کف چوبی با رنگ گرم‌تر مقایسه کنید.',
     },
   },
   {
