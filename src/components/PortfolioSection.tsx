@@ -32,7 +32,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ lang, onOpen
             afterImg={active.afterImage}
             title={active.title[lang]}
             description={active.description[lang]}
-            imageDisclosure={active.imageDisclosure?.[lang]}
+            showSampleTag={active.showSampleTag}
           />
         </div>
 
@@ -58,14 +58,14 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ lang, onOpen
                   <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-transparent to-transparent opacity-80" />
                   <button
                     type="button"
-                    onClick={() => onOpenLightbox(item.afterImage, item.imageDisclosure ? title + ' · ' + item.imageDisclosure[lang] : title)}
+                    onClick={() => onOpenLightbox(item.afterImage, title)}
                     className="absolute top-3 end-3 p-2 rounded-xl bg-stone-900/80 text-stone-200 hover:text-amber-400 border border-stone-700/80"
                     title={t.enlarge}
                     aria-label={t.enlarge}
                   >
                     <Maximize2 className="w-4 h-4" />
                   </button>
-                  {!item.imageDisclosure && (
+                  {item.showSampleTag !== false && (
                     <span className="absolute bottom-3 start-3 text-[10px] bg-stone-950/80 text-stone-300 font-semibold px-2 py-0.5 rounded-md">
                       {t.sampleTag}
                     </span>
@@ -75,8 +75,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ lang, onOpen
                 <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
                     <h3 className="text-lg font-bold text-stone-100">{title}</h3>
-                    <p className="text-xs text-stone-400 leading-relaxed">{item.description[lang]}</p>
-                    {item.imageDisclosure && <p className="text-xs text-stone-400 leading-relaxed">{item.imageDisclosure[lang]}</p>}
+                    {item.description[lang] && <p className="text-xs text-stone-400 leading-relaxed">{item.description[lang]}</p>}
                   </div>
                   <button
                     type="button"

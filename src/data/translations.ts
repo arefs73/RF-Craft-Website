@@ -164,14 +164,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
   {
     id: 'p1',
     beforeImage: '/projects/parquet-before.webp',
-    afterImage: '/projects/parquet-after-visualization.webp',
-    imageDisclosure: { nl: 'Het nabeeld is een AI-visualisatie.', en: 'The after image is an AI visualization.', fa: 'تصویرِ «بعد» با هوش مصنوعی ساخته شده است.' },
+    afterImage: '/projects/parquet-after.webp',
+    showSampleTag: false,
     title: { nl: 'Parketvloer vernieuwen', en: 'Parquet flooring', fa: 'نوسازی کف پارکت' },
-    description: {
-      nl: 'Vergelijk de bestaande vloer met een visualisatie van een warmere houtafwerking.',
-      en: 'Compare the existing floor with a visualization of a warmer wood finish.',
-      fa: 'کف قبلی را با تصویری از کف چوبی با رنگ گرم‌تر مقایسه کنید.',
-    },
+    description: { nl: '', en: '', fa: '' },
   },
   {
     id: 'p2',
