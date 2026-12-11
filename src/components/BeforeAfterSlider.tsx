@@ -9,6 +9,7 @@ interface BeforeAfterSliderProps {
   afterImg: string;
   title: string;
   description: string;
+  imageDisclosure?: string;
 }
 
 export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
@@ -17,6 +18,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   afterImg,
   title,
   description,
+  imageDisclosure,
 }) => {
   const [position, setPosition] = useState(50);
   const [dragging, setDragging] = useState(false);
@@ -64,7 +66,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
       >
         <img
           src={afterImg}
-          alt={`${title} (${t.afterLabel})`}
+          alt={`${title} (${imageDisclosure ?? t.afterLabel})`}
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           referrerPolicy="no-referrer"
         />
@@ -82,9 +84,11 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         <span className="absolute top-4 right-4 bg-emerald-500/90 text-stone-950 font-black text-xs px-3 py-1 rounded-full">
           {t.afterLabel}
         </span>
-        <span className="absolute bottom-3 right-3 bg-stone-950/80 text-stone-300 text-[10px] font-semibold px-2 py-0.5 rounded-md">
-          {sampleTag}
-        </span>
+        {!imageDisclosure && (
+          <span className="absolute bottom-3 right-3 bg-stone-950/80 text-stone-300 text-[10px] font-semibold px-2 py-0.5 rounded-md">
+            {sampleTag}
+          </span>
+        )}
 
         <div
           className="absolute top-0 bottom-0 w-1 -ml-0.5 bg-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.8)] pointer-events-none"
@@ -105,6 +109,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           className="sr-only"
         />
       </div>
+      {imageDisclosure && <p className="text-xs leading-relaxed text-stone-400">{imageDisclosure}</p>}
     </div>
   );
 };

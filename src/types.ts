@@ -17,6 +17,7 @@ export interface PortfolioItem {
   id: string;
   title: Localized;
   description: Localized;
+  imageDisclosure?: Localized;
   beforeImage: string;
   afterImage: string;
 }
