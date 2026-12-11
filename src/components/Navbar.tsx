@@ -69,8 +69,8 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onLanguageChange, onQuoteC
       }}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isScrolled || mobileMenuOpen
-          ? 'bg-stone-900/95 backdrop-blur-md shadow-xl border-b border-amber-500/20'
-          : 'bg-stone-950/80 backdrop-blur-sm border-b border-white/10'
+          ? 'bg-stone-900 shadow-xl border-b border-amber-500/20'
+          : 'bg-stone-950 border-b border-white/10'
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
