@@ -76,16 +76,14 @@ export const Hero: React.FC<HeroProps> = ({ lang, onQuoteClick }) => {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-3xl overflow-hidden border border-amber-500/20 shadow-2xl shadow-stone-950/80 bg-stone-900/60 p-2">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80"
-                  alt=""
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent" />
-              </div>
+            <div className="flex aspect-[4/3] items-center justify-center">
+              <img
+                src="/rf-craft-brand-mark.png"
+                alt={BUSINESS.name}
+                width={1452}
+                height={1083}
+                className="h-full w-full object-contain"
+              />
             </div>
 
             <div className="grid grid-cols-3 gap-3 mt-4">
