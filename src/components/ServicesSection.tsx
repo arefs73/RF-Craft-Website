@@ -11,11 +11,14 @@ import {
   Check,
   ArrowRight,
   Sparkles,
+  Armchair,
+  Maximize2,
 } from 'lucide-react';
 
 interface ServicesSectionProps {
   lang: Language;
   onSelectService: (serviceId: string) => void;
+  onOpenLightbox: (imageUrl: string, title: string) => void;
 }
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -25,9 +28,10 @@ const ICON_MAP: Record<string, React.ElementType> = {
   Lightbulb,
   Grid,
   Wrench,
+  Armchair,
 };
 
-export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelectService }) => {
+export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelectService, onOpenLightbox }) => {
   const t = TRANSLATIONS[lang].services;
 
   return (
@@ -52,15 +56,42 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelect
                 className="group bg-stone-950 rounded-3xl border border-stone-800 hover:border-amber-500/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-amber-500/10 flex flex-col overflow-hidden"
               >
                 <div className="relative h-48 w-full overflow-hidden">
-                  <img
-                    src={service.imageUrl}
-                    alt={title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent" />
-                  <div className="absolute top-4 start-4 w-12 h-12 rounded-2xl bg-amber-500 text-stone-950 shadow-lg flex items-center justify-center">
+                  {service.additionalImageUrl ? (
+                    <div className="grid h-full grid-cols-[3fr_2fr] gap-1">
+                      {[service.imageUrl, service.additionalImageUrl].map((imageUrl, index) => (
+                        <button
+                          key={imageUrl}
+                          type="button"
+                          onClick={() => onOpenLightbox(imageUrl, title)}
+                          className="relative min-w-0 overflow-hidden focus-visible:outline-2 focus-visible:outline-amber-400 focus-visible:outline-offset-[-3px]"
+                          aria-label={`${TRANSLATIONS[lang].portfolio.enlarge}: ${title} (${index + 1})`}
+                          title={TRANSLATIONS[lang].portfolio.enlarge}
+                        >
+                          <img src={imageUrl} alt={title} loading="lazy" className="w-full h-full object-cover" />
+                          <span className="absolute bottom-2 end-2 rounded-lg bg-stone-950/75 text-stone-100 p-1.5">
+                            <Maximize2 className="w-4 h-4" aria-hidden="true" />
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <img
+                        src={service.imageUrl}
+                        alt={title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className={`absolute inset-0 bg-gradient-to-t to-transparent ${service.imageUrl.startsWith('/projects/') ? 'from-stone-950/25' : 'from-stone-950 via-stone-950/40'}`} />
+                    </>
+                  )}
+                  {service.imageNote && (
+                    <span className="absolute bottom-3 start-4 rounded-md bg-stone-950/80 px-2 py-1 text-[10px] font-semibold text-stone-200">
+                      {service.imageNote[lang]}
+                    </span>
+                  )}
+                  <div className="pointer-events-none absolute top-4 start-4 w-12 h-12 rounded-2xl bg-amber-500 text-stone-950 shadow-lg flex items-center justify-center">
                     <Icon className="w-6 h-6" />
                   </div>
                 </div>

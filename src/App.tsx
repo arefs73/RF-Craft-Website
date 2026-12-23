@@ -71,7 +71,7 @@ export default function App() {
 
       <main>
         <Hero lang={lang} onQuoteClick={scrollToContact} />
-        <ServicesSection lang={lang} onSelectService={handleSelectService} />
+        <ServicesSection lang={lang} onSelectService={handleSelectService} onOpenLightbox={(imageUrl, title) => setLightbox({ imageUrl, title })} />
         <PortfolioSection
           lang={lang}
           onOpenLightbox={(imageUrl, title) => setLightbox({ imageUrl, title })}
