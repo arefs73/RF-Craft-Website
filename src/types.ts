@@ -11,6 +11,7 @@ export interface ServiceItem {
   features: Record<Language, string[]>;
   iconName: string;
   imageUrl: string;
+  additionalImageUrl?: string;
 }
 
 export interface PortfolioItem {

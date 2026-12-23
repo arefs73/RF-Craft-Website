@@ -155,6 +155,27 @@ export const SERVICES_DATA: ServiceItem[] = [
       fa: ['ساخت کمد ساده برای لاندری‌روم', 'مونتاژ کمد و دراور (مانند ایکیا)', 'نصب شیرآلات', 'نصب شلنگ توالت'],
     },
   },
+  {
+    id: 'upholstery',
+    iconName: 'Armchair',
+    imageUrl: '/services/upholstery-cleaning.webp',
+    additionalImageUrl: '/services/upholstery-chairs.webp',
+    title: {
+      nl: 'Meubel- & bankreiniging',
+      en: 'Sofa & upholstery cleaning',
+      fa: 'مبل‌شویی و نظافت مبلمان',
+    },
+    desc: {
+      nl: 'Dieptereiniging van stoffen banken, fauteuils en stoelen met gespecialiseerde apparatuur. Stoomreiniging waar de stof dit toelaat, voor frisse en verzorgde meubels.',
+      en: 'Deep cleaning of fabric sofas, armchairs and dining chairs using dedicated upholstery cleaning equipment. Steam cleaning where the fabric allows, for fresh and well-cared-for furniture.',
+      fa: 'شست‌وشوی عمیق مبل‌های پارچه‌ای، صندلی و مبلمان با دستگاه مخصوص مبل‌شویی و بخارشور در صورت سازگاری با نوع پارچه، برای تمیزی و تازگی مبلمان.',
+    },
+    features: {
+      nl: ['Banken, fauteuils en stoffen stoelen', 'Dieptereiniging van bekleding', 'Aanpak van vlekken en geurtjes', 'Reiniging afgestemd op het materiaal'],
+      en: ['Sofas, armchairs and fabric chairs', 'Deep upholstery cleaning', 'Treatment of stains and odours', 'Cleaning tailored to the fabric'],
+      fa: ['مبل، مبل تک‌نفره و صندلی پارچه‌ای', 'شست‌وشوی عمقی روکش مبلمان', 'رسیدگی به لکه‌ها و بوی نامطبوع', 'نظافت متناسب با جنس پارچه'],
+    },
+  },
 ];
 
 /* ------------------------------------------------------------------ */
