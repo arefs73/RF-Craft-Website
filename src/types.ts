@@ -12,6 +12,7 @@ export interface ServiceItem {
   iconName: string;
   imageUrl: string;
   additionalImageUrl?: string;
+  imageNote?: Localized;
 }
 
 export interface PortfolioItem {

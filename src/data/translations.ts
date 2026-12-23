@@ -32,29 +32,28 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: 'painting',
     iconName: 'PaintRoller',
-    imageUrl:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/projects/wallpaper-after.webp',
+    imageNote: { nl: 'Behangvoorbeeld (AI)', en: 'Wallpaper illustration (AI)', fa: 'نمونهٔ کاغذدیواری (هوش مصنوعی)' },
     title: {
-      nl: 'Binnenschilderwerk',
-      en: 'Interior painting',
-      fa: 'نقاشی داخلی ساختمان',
+      nl: 'Binnenschilderwerk & behang',
+      en: 'Interior painting & wallpaper',
+      fa: 'نقاشی داخلی و کاغذدیواری',
     },
     desc: {
-      nl: 'Strak en egaal schilderwerk van wanden en plafonds, inclusief voorbereiding en afplakken.',
-      en: 'Clean, even painting of walls and ceilings, including preparation and masking.',
-      fa: 'رنگ‌آمیزی تمیز و یکدست دیوار و سقف، همراه با آماده‌سازی سطح و محافظت از اطراف.',
+      nl: 'Strak en egaal schilderwerk van wanden en plafonds en zorgvuldig aangebracht behang, inclusief voorbereiding van de ondergrond.',
+      en: 'Clean, even painting of walls and ceilings and careful wallpaper installation, including surface preparation.',
+      fa: 'رنگ‌آمیزی تمیز و یکدست دیوار و سقف و نصب دقیق کاغذدیواری، همراه با آماده‌سازی سطح.',
     },
     features: {
-      nl: ['Wanden en plafonds', 'Gaten en scheuren vullen', 'Afplakken en afdekken', 'Netjes opgeleverd'],
-      en: ['Walls and ceilings', 'Filling holes and cracks', 'Masking and covering', 'Clean handover'],
-      fa: ['دیوار و سقف', 'پر کردن سوراخ‌ها و ترک‌ها', 'پوشاندن و محافظت از وسایل', 'تحویل تمیز'],
+      nl: ['Wanden en plafonds', 'Behang aanbrengen', 'Gaten en scheuren vullen', 'Afplakken en afdekken', 'Netjes opgeleverd'],
+      en: ['Walls and ceilings', 'Wallpaper installation', 'Filling holes and cracks', 'Masking and covering', 'Clean handover'],
+      fa: ['دیوار و سقف', 'نصب کاغذدیواری', 'پر کردن سوراخ‌ها و ترک‌ها', 'پوشاندن و محافظت از وسایل', 'تحویل تمیز'],
     },
   },
   {
     id: 'flooring',
     iconName: 'LayoutGrid',
-    imageUrl:
-      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/projects/parquet-after.webp',
     title: {
       nl: 'Parket & vloeren',
       en: 'Parquet & flooring',
