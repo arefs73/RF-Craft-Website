@@ -3,6 +3,7 @@ import { Language, LANGUAGES } from './types';
 import { TRANSLATIONS } from './data/translations';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { HammerCursor } from './components/HammerCursor';
 import { ServicesSection } from './components/ServicesSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { WhyUsSection } from './components/WhyUsSection';
@@ -67,6 +68,7 @@ export default function App() {
     <div
       className={`min-h-screen bg-stone-950 text-stone-100 selection:bg-amber-500 selection:text-stone-950 ${fontClass}`}
     >
+      <HammerCursor />
       <Navbar lang={lang} onLanguageChange={setLang} onQuoteClick={scrollToContact} />
 
       <main>

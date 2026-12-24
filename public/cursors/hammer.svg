@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
+ <defs>
+  <linearGradient id="wood" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#6b3314"/><stop offset=".26" stop-color="#d88b3b"/><stop offset=".52" stop-color="#f8c071"/><stop offset=".75" stop-color="#a95b23"/><stop offset="1" stop-color="#542a19"/></linearGradient>
+  <linearGradient id="steel" x1="0" x2=".28" y1="0" y2="1"><stop stop-color="#f9fafb"/><stop offset=".2" stop-color="#bfcbd4"/><stop offset=".48" stop-color="#63707a"/><stop offset=".7" stop-color="#a5aeb6"/><stop offset="1" stop-color="#303a43"/></linearGradient>
+  <linearGradient id="face" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e7eef2"/><stop offset=".4" stop-color="#8896a0"/><stop offset="1" stop-color="#374151"/></linearGradient>
+  <filter id="shadow" x="-35%" y="-35%" width="180%" height="180%"><feDropShadow dx=".8" dy="1.1" stdDeviation=".8" flood-color="#000" flood-opacity=".65"/></filter>
+ </defs>
+ <g transform="rotate(-36 22 20)" filter="url(#shadow)" stroke-linejoin="round">
+  <path d="M19 11 L26 11 25.6 36.5 Q25.5 40 22 40 Q18.7 40 18.6 36.7Z" fill="url(#wood)" stroke="#36251b" stroke-width="1.15"/>
+  <path d="M21 19 Q20 26 20.8 35 M23.4 23 Q24.5 31 23 37" fill="none" stroke="#7b421f" stroke-opacity=".7" stroke-width=".55"/>
+  <path d="M18.8 32.8 L25.5 32.8 25.6 37 Q25.5 40 22 40 Q18.7 40 18.6 37Z" fill="#dc8b24" stroke="#824313" stroke-width=".7"/>
+  <path d="M7.3 7.3 Q8 6.4 10.1 6.5 L15 7.5 19 5.2 26 5.2 30.5 8.4 C35.4 9.5 37.5 15.9 37 19.5 C34.4 16.8 31.7 15.2 29.5 14.8 L26.3 16.7 18.2 16.7 15 13.6 10 14.8 Q8 15 7.3 14Z" fill="url(#steel)" stroke="#262f37" stroke-width="1.15"/>
+  <path d="M6.5 6.6 L9.3 6.2 Q10.8 6.2 10.8 7.8 L10.8 13.5 Q10.8 15.1 9.3 15.1 L6.5 14.8 Q5.6 14.8 5.6 13.5 L5.6 7.9 Q5.6 6.6 6.5 6.6Z" fill="url(#face)" stroke="#34404a" stroke-width=".85"/>
+  <path d="M11 8.1 L15 9 19 6.3 25.7 6.3 29.8 9.4" fill="none" stroke="#f8fafc" stroke-opacity=".85" stroke-width=".75"/>
+  <path d="M29.5 14.8 Q31.8 12.5 34.6 15.3" fill="none" stroke="#242b33" stroke-width=".9"/>
+  <path d="M19.2 15.7 H25.4" stroke="#343e46" stroke-width="1.1"/>
+ </g>
+</svg>
