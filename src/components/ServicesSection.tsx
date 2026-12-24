@@ -169,15 +169,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelect
                       <div className={`absolute inset-0 bg-gradient-to-t to-transparent ${service.imageUrl.startsWith('/projects/') ? 'from-stone-950/25' : 'from-stone-950 via-stone-950/40'}`} />
                     </>
                   )}
-                  {service.imageNote && (
-                    <span className="absolute bottom-3 start-4 rounded-md bg-stone-950/80 px-2 py-1 text-[10px] font-semibold text-stone-200">
-                      {service.imageNote[lang]}
-                    </span>
-                  )}
                   <div className="pointer-events-none absolute top-4 start-4 w-12 h-12 rounded-2xl bg-amber-500 text-stone-950 shadow-lg flex items-center justify-center">
                     <Icon className="w-6 h-6" />
                   </div>
                 </div>
+
+                {service.imageNote && (
+                  <p className="px-6 pt-2 text-[10px] text-stone-400">{service.imageNote[lang]}</p>
+                )}
 
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-6">
                   <div className="space-y-3">
