@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Language } from '../types';
 import { SERVICES_DATA, TRANSLATIONS } from '../data/translations';
+import { DETAIL_UI, SERVICE_DETAILS } from '../data/serviceDetails';
 import {
   PaintRoller,
   LayoutGrid,
@@ -13,6 +14,9 @@ import {
   Sparkles,
   Armchair,
   Maximize2,
+  ChevronDown,
+  BookOpen,
+  ExternalLink,
 } from 'lucide-react';
 
 interface ServicesSectionProps {
@@ -33,6 +37,84 @@ const ICON_MAP: Record<string, React.ElementType> = {
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelectService, onOpenLightbox }) => {
   const t = TRANSLATIONS[lang].services;
+  const labels = DETAIL_UI[lang];
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [columns, setColumns] = useState(() => window.matchMedia('(min-width: 1024px)').matches ? 3 : window.matchMedia('(min-width: 768px)').matches ? 2 : 1);
+  const panelRef = useRef<HTMLElement>(null);
+  const controls = useRef<Record<string, HTMLButtonElement | null>>({});
+  const activeIndex = SERVICES_DATA.findIndex(service => service.id === expanded);
+  const active = activeIndex >= 0 ? SERVICES_DATA[activeIndex] : null;
+  const detail = active ? SERVICE_DETAILS[active.id] : null;
+  const rowEnd = activeIndex < 0 ? -1 : Math.min(SERVICES_DATA.length - 1, (Math.floor(activeIndex / columns) + 1) * columns - 1);
+
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const medium = window.matchMedia('(min-width: 768px)');
+    const update = () => setColumns(wide.matches ? 3 : medium.matches ? 2 : 1);
+    wide.addEventListener('change', update);
+    medium.addEventListener('change', update);
+    update();
+    return () => {
+      wide.removeEventListener('change', update);
+      medium.removeEventListener('change', update);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const frame = requestAnimationFrame(() => {
+      panelRef.current?.focus({ preventScroll: true });
+      panelRef.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [expanded]);
+
+  const closeDetails = () => {
+    const id = expanded;
+    setExpanded(null);
+    if (id) requestAnimationFrame(() => controls.current[id]?.focus());
+  };
+
+  const actionClass = 'px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500 hover:text-stone-950 text-amber-400 text-xs font-bold transition-all flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-amber-400';
+
+  const detailPanel = active && detail && (
+    <section
+      id={`service-details-${active.id}`}
+      ref={panelRef}
+      tabIndex={-1}
+      aria-labelledby={`service-detail-heading-${active.id}`}
+      className="col-span-full min-w-0 scroll-mt-24 outline-none rounded-3xl border border-amber-500/40 bg-stone-950 p-5 sm:p-8 lg:p-10 shadow-xl shadow-amber-500/5"
+    >
+      <div className="max-w-4xl mx-auto">
+        <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-4 mb-8">
+          <div className="min-w-0 space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-400"><BookOpen className="w-4 h-4" aria-hidden="true" />{labels.more}</div>
+            <h3 id={`service-detail-heading-${active.id}`} className="break-words text-xl sm:text-2xl font-bold text-stone-100">{active.title[lang]}</h3>
+          </div>
+          <button type="button" className={`${actionClass} shrink-0`} onClick={closeDetails}><ChevronDown className="w-4 h-4 rotate-180" aria-hidden="true" />{labels.less}</button>
+        </div>
+        <div className="space-y-6">
+          {detail[lang].map(([heading, paragraph], index) => (
+            <div key={heading} className={index === detail[lang].length - 1 ? 'p-4 sm:p-5 rounded-2xl border border-amber-500/20 bg-amber-500/5 space-y-2' : 'space-y-2'}>
+              <h4 className="text-base font-bold text-amber-400">{heading}</h4>
+              <p className="text-sm sm:text-base leading-relaxed text-stone-300">{paragraph}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 border-t border-stone-800 pt-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="min-w-0 space-y-2">
+            <div className="text-xs font-semibold text-stone-400">{labels.sources}</div>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2">
+              {detail.sources.map(([label, url]) => (
+                <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-stone-400 hover:text-amber-400 underline underline-offset-2">{label}<ExternalLink className="w-3 h-3" aria-hidden="true" /></a></li>
+              ))}
+            </ul>
+          </div>
+          <button type="button" className={actionClass} onClick={() => onSelectService(active.id)}>{t.requestThisService}<ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" /></button>
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <section id="services" className="py-20 bg-stone-900 scroll-mt-20">
@@ -47,13 +129,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelect
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {SERVICES_DATA.map((service) => {
+          {SERVICES_DATA.map((service, index) => {
             const Icon = ICON_MAP[service.iconName] ?? Wrench;
             const title = service.title[lang];
             return (
-              <div
-                key={service.id}
-                className="group bg-stone-950 rounded-3xl border border-stone-800 hover:border-amber-500/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-amber-500/10 flex flex-col overflow-hidden"
+              <React.Fragment key={service.id}>
+              <article
+                id={`service-card-${service.id}`}
+                className={`group bg-stone-950 rounded-3xl border hover:border-amber-500/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-amber-500/10 flex flex-col overflow-hidden ${expanded === service.id ? 'border-amber-500 ring-1 ring-amber-500/30' : 'border-stone-800'}`}
               >
                 <div className="relative h-48 w-full overflow-hidden">
                   {service.additionalImageUrl ? (
@@ -112,11 +195,18 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelect
                     </ul>
                   </div>
 
-                  <div className="pt-4 border-t border-stone-800/80 flex items-center justify-between gap-3">
-                    <div>
-                      <span className="block text-[10px] text-stone-500 uppercase tracking-wider font-semibold">{t.priceLabel}</span>
-                      <span className="text-xs font-bold text-amber-400">{t.priceNote}</span>
-                    </div>
+                  <div className="pt-4 border-t border-stone-800/80 flex flex-wrap items-center justify-between gap-2">
+                    <button
+                      ref={element => { controls.current[service.id] = element; }}
+                      type="button"
+                      aria-expanded={expanded === service.id}
+                      aria-controls={expanded === service.id ? `service-details-${service.id}` : undefined}
+                      onClick={() => expanded === service.id ? closeDetails() : setExpanded(service.id)}
+                      className={actionClass}
+                    >
+                      <span>{expanded === service.id ? labels.less : labels.more}</span>
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${expanded === service.id ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    </button>
                     <button
                       type="button"
                       onClick={() => onSelectService(service.id)}
@@ -127,7 +217,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelect
                     </button>
                   </div>
                 </div>
-              </div>
+              </article>
+              {index === rowEnd && detailPanel}
+              </React.Fragment>
             );
           })}
         </div>
