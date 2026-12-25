@@ -40,7 +40,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetails> = {
       ],
       [
         "What affects the price?",
-        "The wall and ceiling area, previous finish, number of coats, wallpaper motif and awkward corners all influence the cost. For budgeting only, Dutch platform Werkspot’s 2026 guide estimates wallpapering at €6–€21/m²; material and preparation scope can vary. This is not an RF Craft rate. We provide a free tailored quote after discussing the job."
+        "The wall and ceiling area, previous finish, number of coats, wallpaper motif and awkward corners all influence the cost. For budgeting only, Dutch platform Werkspot’s 2026 guide estimates wallpaper installation labour at €6–€21/m², excluding materials; additional wall preparation can affect the total. This is not an RF Craft rate. We provide a free tailored quote after discussing the job."
       ]
     ],
     "nl": [
@@ -62,7 +62,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetails> = {
       ],
       [
         "Waar hangt de prijs van af?",
-        "Oppervlakte, bestaande afwerking, aantal verflagen, behangpatroon en lastige hoeken beïnvloeden de kosten. Als indicatie noemt Werkspot in zijn prijsgids voor 2026 €6–€21 per m² voor behangen; materiaal en voorwerk kunnen verschillen. Dit is geen RF Craft-tarief. Wij maken graag een gratis offerte op maat."
+        "Oppervlakte, bestaande afwerking, aantal verflagen, behangpatroon en lastige hoeken beïnvloeden de kosten. Als indicatie noemt Werkspot in zijn prijsgids voor 2026 €6–€21 per m² aan arbeidskosten voor behangen, exclusief materiaal; extra voorwerk kan de totaalprijs beïnvloeden. Dit is geen RF Craft-tarief. Wij maken graag een gratis offerte op maat."
       ]
     ],
     "fa": [
@@ -84,7 +84,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetails> = {
       ],
       [
         "هزینه چگونه تعیین می‌شود؟",
-        "متراژ دیوار و سقف، پوشش قبلی، تعداد لایه‌ها، طرح کاغذدیواری و پیچیدگی گوشه‌ها روی هزینه اثر دارند. برای آشنایی با بازار هلند، راهنمای ۲۰۲۶ Werkspot هزینهٔ تقریبی کاغذدیواری را ۶ تا ۲۱ یورو به ازای مترمربع ذکر کرده است؛ مصالح و زیرسازی می‌توانند متفاوت باشند. این نرخ RF Craft نیست؛ برآورد اختصاصی ما رایگان است."
+        "متراژ دیوار و سقف، پوشش قبلی، تعداد لایه‌ها، طرح کاغذدیواری و پیچیدگی گوشه‌ها روی هزینه اثر دارند. برای آشنایی با بازار هلند، راهنمای ۲۰۲۶ Werkspot دستمزد تقریبی نصب کاغذدیواری را ۶ تا ۲۱ یورو به ازای مترمربع، بدون هزینهٔ مصالح، ذکر کرده است؛ زیرسازی اضافی می‌تواند هزینه را افزایش دهد. این نرخ RF Craft نیست؛ برآورد اختصاصی ما رایگان است."
       ]
     ]
   },
@@ -286,7 +286,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetails> = {
       ],
       [
         "What affects the price?",
-        "Ceiling area, height, shape, board system, plaster finish and lighting details all influence cost. Werkspot’s 2026 guide estimates ordinary plasterboard suspended ceilings around €45–€60/m²; finishing and lighting scope can add to this. It is an independent budgeting guide, not our rate. Request a free quote for your ceiling design."
+        "Ceiling area, height, shape, board system, plaster finish and lighting details all influence cost. Werkspot’s 2026 guide lists €55–€70/m² for a suspended plasterboard ceiling, including VAT and excluding finishing; lighting may cost extra. It is an independent budgeting guide, not our rate. Request a free quote for your ceiling design."
       ]
     ],
     "nl": [
@@ -308,7 +308,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetails> = {
       ],
       [
         "Waar hangt de prijs van af?",
-        "Oppervlakte, hoogte, vorm, type plaatwerk, stucwerk en verlichting bepalen de kosten. Werkspot noemt in zijn gids voor 2026 ongeveer €45–€60 per m² voor een gangbaar gipsplafond; afwerking en verlichting kunnen extra kosten geven. Dit is geen RF Craft-tarief. Vraag een gratis offerte aan voor uw ontwerp."
+        "Oppervlakte, hoogte, vorm, type plaatwerk, stucwerk en verlichting bepalen de kosten. Werkspot noemt in zijn gids voor 2026 €55–€70 per m² voor een verlaagd plafond van gipskarton, inclusief btw en exclusief afwerking; verlichting kan apart worden berekend. Dit is geen RF Craft-tarief. Vraag een gratis offerte aan voor uw ontwerp."
       ]
     ],
     "fa": [
@@ -330,7 +330,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetails> = {
       ],
       [
         "هزینه چگونه تعیین می‌شود؟",
-        "متراژ، ارتفاع، شکل سقف، نوع صفحه، گچکاری و جزئیات نورپردازی بر هزینه اثر می‌گذارند. راهنمای ۲۰۲۶ Werkspot برای سقف کاذب معمولی گچی حدود ۴۵ تا ۶۰ یورو بر مترمربع ذکر کرده؛ پرداخت و نورپردازی ممکن است جداگانه محاسبه شوند. این نرخ RF Craft نیست؛ برآورد مخصوص طرح شما رایگان است."
+        "متراژ، ارتفاع، شکل سقف، نوع صفحه، گچکاری و جزئیات نورپردازی بر هزینه اثر می‌گذارند. راهنمای ۲۰۲۶ Werkspot برای سقف کاذب گچ‌برگ حدود ۵۵ تا ۷۰ یورو بر مترمربع ذکر کرده است؛ مالیات بر ارزش افزوده لحاظ شده، اما نازک‌کاری در این مبلغ نیست و نورپردازی ممکن است جداگانه محاسبه شود. این نرخ RF Craft نیست؛ برآورد مخصوص طرح شما رایگان است."
       ]
     ]
   },
