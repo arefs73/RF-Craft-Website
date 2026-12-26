@@ -133,8 +133,7 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: 'smalljobs',
     iconName: 'Wrench',
-    imageUrl:
-      'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/projects/small-home-jobs.webp',
     title: {
       nl: 'Kleine klussen',
       en: 'Small home jobs',
