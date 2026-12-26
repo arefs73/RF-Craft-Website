@@ -92,8 +92,7 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: 'ceiling',
     iconName: 'Lightbulb',
-    imageUrl:
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/projects/ceiling-hidden-lighting.webp',
     title: {
       nl: 'Plafonds, stucwerk & verborgen verlichting',
       en: 'Ceilings, plastering & hidden lighting',
