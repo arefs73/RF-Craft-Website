@@ -32,8 +32,7 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: 'painting',
     iconName: 'PaintRoller',
-    imageUrl: '/projects/wallpaper-after.webp',
-    imageNote: { nl: 'Behangvoorbeeld (AI)', en: 'Wallpaper illustration (AI)', fa: 'نمونهٔ کاغذدیواری (هوش مصنوعی)' },
+    imageUrl: '/projects/interior-painting-wallpaper.webp',
     title: {
       nl: 'Binnenschilderwerk & behang',
       en: 'Interior painting & wallpaper',
