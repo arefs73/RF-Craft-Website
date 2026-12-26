@@ -112,8 +112,7 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: 'tiling',
     iconName: 'Grid',
-    imageUrl:
-      'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/projects/bathroom-tiling-after.webp',
     title: {
       nl: 'Tegelwerk',
       en: 'Wall & floor tiling',
@@ -200,10 +199,8 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
   },
   {
     id: 'p2',
-    beforeImage:
-      'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1200&q=80',
-    afterImage:
-      'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: '/projects/bathroom-tiling-before.webp',
+    afterImage: '/projects/bathroom-tiling-after.webp',
     title: { nl: 'Badkamer tegelwerk', en: 'Bathroom tiling', fa: 'کاشی‌کاری حمام' },
     description: {
       nl: 'Nieuwe wand- en vloertegels in de badkamer.',
