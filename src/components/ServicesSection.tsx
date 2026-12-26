@@ -163,7 +163,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelect
                         src={service.imageUrl}
                         alt={title}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className={`w-full h-full object-cover ${service.id === 'kitchen' ? 'object-bottom' : 'group-hover:scale-105 transition-transform duration-500'}`}
                         referrerPolicy="no-referrer"
                       />
                       <div className={`absolute inset-0 bg-gradient-to-t to-transparent ${service.imageUrl.startsWith('/projects/') ? 'from-stone-950/25' : 'from-stone-950 via-stone-950/40'}`} />
