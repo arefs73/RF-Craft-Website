@@ -210,10 +210,9 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
   },
   {
     id: 'p3',
-    beforeImage:
-      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
-    afterImage:
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: '/projects/ceiling-hidden-lighting-before.webp',
+    afterImage: '/projects/ceiling-hidden-lighting.webp',
+    imagePosition: 'center top',
     title: { nl: 'Plafond met verborgen verlichting', en: 'Ceiling with hidden lighting', fa: 'سقف با نور مخفی' },
     description: {
       nl: 'Gipsplaten plafond met verborgen ledverlichting langs de randen.',

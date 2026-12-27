@@ -21,6 +21,7 @@ export interface PortfolioItem {
   description: Localized;
   showSampleTag?: boolean;
   portrait?: boolean;
+  imagePosition?: string;
   beforeImage: string;
   afterImage: string;
 }
