@@ -238,15 +238,13 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
   {
     id: 'p5',
     showSampleTag: false,
-    beforeImage:
-      'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=1200&q=80',
-    afterImage:
-      'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: '/projects/kitchen-floor-before.webp',
+    afterImage: '/projects/kitchen-floor-after.webp',
     title: { nl: 'Keuken & vloer', en: 'Kitchen & floor', fa: 'آشپزخانه و کف' },
     description: {
-      nl: 'Illustratief voorbeeld van vernieuwde keukenkastjes en een nieuwe vloer.',
-      en: 'Illustrative example of refaced kitchen cabinets and new flooring.',
-      fa: 'نمونهٔ تصویری روکش کابینت آشپزخانه و کف جدید.',
+      nl: 'Voorbeeld van keukenrenovatie en nieuwe vloerafwerking.',
+      en: 'Example of kitchen renovation and new flooring.',
+      fa: 'نمونهٔ بازسازی آشپزخانه و اجرای کف جدید.',
     },
   },
 ];
