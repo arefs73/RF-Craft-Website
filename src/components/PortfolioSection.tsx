@@ -34,6 +34,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ lang, onOpen
             description={active.description[lang]}
             showSampleTag={active.showSampleTag}
             portrait={active.portrait}
+            imagePosition={active.imagePosition}
           />
         </div>
 

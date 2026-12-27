@@ -11,6 +11,7 @@ interface BeforeAfterSliderProps {
   description: string;
   showSampleTag?: boolean;
   portrait?: boolean;
+  imagePosition?: string;
 }
 
 export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
@@ -21,6 +22,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   description,
   showSampleTag = true,
   portrait = false,
+  imagePosition,
 }) => {
   const [position, setPosition] = useState(50);
   const [dragging, setDragging] = useState(false);
@@ -70,13 +72,14 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           src={afterImg}
           alt={`${title} (${t.afterLabel})`}
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          style={{ objectPosition: imagePosition }}
           referrerPolicy="no-referrer"
         />
         <img
           src={beforeImg}
           alt={`${title} (${t.beforeLabel})`}
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-          style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+          style={{ clipPath: `inset(0 ${100 - position}% 0 0)`, objectPosition: imagePosition }}
           referrerPolicy="no-referrer"
         />
 
