@@ -163,10 +163,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelect
                         src={service.imageUrl}
                         alt={title}
                         loading="lazy"
-                        className={`w-full h-full object-cover ${service.id === 'kitchen' ? 'object-bottom' : service.id === 'ceiling' ? 'object-top' : service.id === 'smalljobs' ? 'object-[center_40%]' : 'group-hover:scale-105 transition-transform duration-500'}`}
+                        className={`w-full h-full object-cover ${service.id === 'kitchen' ? 'object-bottom' : service.id === 'ceiling' ? 'object-top' : service.id === 'smalljobs' ? 'object-[center_40%]' : service.id === 'upholstery' ? 'object-[center_45%]' : 'group-hover:scale-105 transition-transform duration-500'}`}
                         referrerPolicy="no-referrer"
                       />
-                      <div className={`absolute inset-0 bg-gradient-to-t to-transparent ${service.imageUrl.startsWith('/projects/') ? 'from-stone-950/25' : 'from-stone-950 via-stone-950/40'}`} />
+                      <div className={`absolute inset-0 bg-gradient-to-t to-transparent ${(service.imageUrl.startsWith('/projects/') || service.id === 'upholstery') ? 'from-stone-950/25' : 'from-stone-950 via-stone-950/40'}`} />
                     </>
                   )}
                   <div className="pointer-events-none absolute top-4 start-4 w-12 h-12 rounded-2xl bg-amber-500 text-stone-950 shadow-lg flex items-center justify-center">
