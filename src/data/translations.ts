@@ -152,8 +152,7 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: 'upholstery',
     iconName: 'Armchair',
-    imageUrl: '/services/upholstery-cleaning.webp',
-    additionalImageUrl: '/services/upholstery-chairs.webp',
+    imageUrl: '/services/upholstery-chairs.webp',
     title: {
       nl: 'Meubel- & bankreiniging',
       en: 'Sofa & upholstery cleaning',
@@ -245,6 +244,18 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       nl: 'Voorbeeld van keukenrenovatie en nieuwe vloerafwerking.',
       en: 'Example of kitchen renovation and new flooring.',
       fa: 'نمونهٔ بازسازی آشپزخانه و اجرای کف جدید.',
+    },
+  },
+  {
+    id: 'upholstery-cleaning',
+    showSampleTag: false,
+    beforeImage: '/projects/upholstery-cleaning-before.webp',
+    afterImage: '/services/upholstery-chairs.webp',
+    title: { nl: 'Meubelreiniging', en: 'Upholstery cleaning', fa: 'مبل‌شویی و نظافت مبلمان' },
+    description: {
+      nl: 'Vergelijk de stoffen stoelen vóór en na de reiniging.',
+      en: 'Compare the fabric chairs before and after cleaning.',
+      fa: 'مقایسهٔ صندلی‌های پارچه‌ای قبل و بعد از تمیزکاری.',
     },
   },
 ];
