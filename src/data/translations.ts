@@ -222,10 +222,9 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
   },
   {
     id: 'p4',
-    beforeImage:
-      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
-    afterImage:
-      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: '/projects/wall-accent-lighting-before.webp',
+    afterImage: '/projects/wall-accent-lighting-after.webp',
+    imagePosition: 'center top',
     title: { nl: 'Wanddetails & sfeerverlichting', en: 'Wall details & accent lighting', fa: 'جزئیات دیوار و نورپردازی' },
     description: {
       nl: 'Decoratieve wandafwerking met verborgen sfeerverlichting.',
