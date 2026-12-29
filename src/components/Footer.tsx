@@ -6,9 +6,10 @@ import { Hammer, ShieldCheck, Phone, Mail, Send, MessageCircle, ArrowUp } from '
 interface FooterProps {
   lang: Language;
   onOpenPrivacy: () => void;
+  onOpenCookieSettings: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ lang, onOpenPrivacy }) => {
+export const Footer: React.FC<FooterProps> = ({ lang, onOpenPrivacy, onOpenCookieSettings }) => {
   const t = TRANSLATIONS[lang].footer;
   const nav = TRANSLATIONS[lang].nav;
   const year = new Date().getFullYear();
@@ -48,6 +49,11 @@ export const Footer: React.FC<FooterProps> = ({ lang, onOpenPrivacy }) => {
             <li>
               <button type="button" onClick={onOpenPrivacy} className="text-sm text-stone-400 hover:text-amber-400 transition-colors">
                 {t.privacy}
+              </button>
+            </li>
+            <li>
+              <button type="button" onClick={onOpenCookieSettings} className="text-sm text-stone-400 hover:text-amber-400 transition-colors">
+                {t.cookieSettings}
               </button>
             </li>
           </ul>

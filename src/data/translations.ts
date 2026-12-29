@@ -408,6 +408,13 @@ const en = {
     rights: 'All rights reserved.',
     backToTop: 'Back to top',
     privacy: 'Privacy statement',
+    cookieSettings: 'Cookie settings',
+  },
+  cookies: {
+    label: 'Cookies',
+    text: 'We would like to use Google Analytics cookies to see how the website is used. They are only placed if you accept.',
+    accept: 'Accept',
+    reject: 'Reject',
   },
   privacy: {
     title: 'Privacy statement',
@@ -417,6 +424,7 @@ const en = {
       'The form is delivered to our e-mail inbox by the service FormSubmit (formsubmit.co). We do not sell or share your details with anyone else.',
       'We keep your details for as long as needed for your request and any job that follows, and no longer than legally required for our records.',
       'You can ask us at any time to see, correct or delete your details: send an e-mail to rfcraft73@gmail.com.',
+      'If you accept analytics cookies, we use Google Tag Manager and Google Analytics to measure visits and how the website is used. Google processes this data for us. Without your consent these are not loaded. You can change your choice at any time via “Cookie settings” at the bottom of the page.',
     ],
   },
 };
@@ -568,6 +576,13 @@ const nl: Dict = {
     rights: 'Alle rechten voorbehouden.',
     backToTop: 'Terug naar boven',
     privacy: 'Privacyverklaring',
+    cookieSettings: 'Cookie-instellingen',
+  },
+  cookies: {
+    label: 'Cookies',
+    text: 'We gebruiken graag cookies van Google Analytics om te zien hoe de website wordt gebruikt. Ze worden alleen geplaatst als u akkoord gaat.',
+    accept: 'Accepteren',
+    reject: 'Weigeren',
   },
   privacy: {
     title: 'Privacyverklaring',
@@ -577,6 +592,7 @@ const nl: Dict = {
       'Het formulier wordt via de dienst FormSubmit (formsubmit.co) in onze e-mailinbox afgeleverd. Wij verkopen of delen uw gegevens niet met anderen.',
       'We bewaren uw gegevens zolang nodig is voor uw aanvraag en een eventuele opdracht, en niet langer dan wettelijk vereist voor onze administratie.',
       'U kunt ons altijd vragen uw gegevens in te zien, te corrigeren of te verwijderen: stuur een e-mail naar rfcraft73@gmail.com.',
+      'Als u analytische cookies accepteert, gebruiken we Google Tag Manager en Google Analytics om bezoeken en het gebruik van de website te meten. Google verwerkt deze gegevens voor ons. Zonder uw toestemming worden deze niet geladen. U kunt uw keuze altijd wijzigen via “Cookie-instellingen” onderaan de pagina.',
     ],
   },
 };
@@ -726,6 +742,13 @@ const fa: Dict = {
     rights: 'تمامی حقوق محفوظ است.',
     backToTop: 'بازگشت به بالا',
     privacy: 'حریم خصوصی',
+    cookieSettings: 'تنظیمات کوکی',
+  },
+  cookies: {
+    label: 'کوکی‌ها',
+    text: 'می‌خواهیم با کوکی‌های Google Analytics ببینیم از سایت چطور استفاده می‌شود. این کوکی‌ها فقط با موافقت شما فعال می‌شوند.',
+    accept: 'می‌پذیرم',
+    reject: 'نمی‌پذیرم',
   },
   privacy: {
     title: 'حریم خصوصی',
@@ -735,6 +758,7 @@ const fa: Dict = {
       'فرم از طریق سرویس FormSubmit (formsubmit.co) به صندوق ایمیل ما فرستاده می‌شود. اطلاعات شما را به هیچ‌کس نمی‌فروشیم و با کسی به اشتراک نمی‌گذاریم.',
       'اطلاعات شما فقط تا زمانی که برای درخواست و کار احتمالی بعد از آن لازم است نگهداری می‌شود، و نه بیشتر از مدتی که قانون برای سوابق ما الزام می‌کند.',
       'هر زمان می‌توانید درخواست کنید اطلاعاتتان را ببینید، اصلاح یا حذف کنید: به rfcraft73@gmail.com ایمیل بزنید.',
+      'اگر کوکی‌های تحلیلی را بپذیرید، برای سنجش بازدیدها و نحوهٔ استفاده از سایت از Google Tag Manager و Google Analytics استفاده می‌کنیم. گوگل این داده‌ها را برای ما پردازش می‌کند. بدون رضایت شما این ابزارها بارگذاری نمی‌شوند. هر زمان می‌توانید از «تنظیمات کوکی» در پایین صفحه انتخابتان را تغییر دهید.',
     ],
   },
 };

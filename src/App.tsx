@@ -12,6 +12,8 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { LightboxModal } from './components/LightboxModal';
 import { PrivacyModal } from './components/PrivacyModal';
+import { CookieBanner } from './components/CookieBanner';
+import { Consent, loadTagManager, readConsent, saveConsent, withdrawTagManager } from './analytics';
 
 const STORAGE_KEY = 'rfcraft-lang';
 
@@ -37,6 +39,8 @@ export default function App() {
   const [lang, setLang] = useState<Language>(detectLanguage);
   const [selectedServiceId, setSelectedServiceId] = useState<string>('');
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [consent, setConsent] = useState<Consent | null>(readConsent);
+  const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
   const [lightbox, setLightbox] = useState<{ imageUrl: string; title: string } | null>(null);
 
   useEffect(() => {
@@ -49,6 +53,17 @@ export default function App() {
       /* ignore */
     }
   }, [lang]);
+
+  useEffect(() => {
+    if (consent === 'granted') loadTagManager();
+  }, [consent]);
+
+  const chooseConsent = (choice: Consent) => {
+    saveConsent(choice);
+    setConsent(choice);
+    setCookieSettingsOpen(false);
+    if (choice === 'denied') withdrawTagManager();
+  };
 
   const scrollToContact = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -88,7 +103,15 @@ export default function App() {
         />
       </main>
 
-      <Footer lang={lang} onOpenPrivacy={() => setPrivacyOpen(true)} />
+      <Footer
+        lang={lang}
+        onOpenPrivacy={() => setPrivacyOpen(true)}
+        onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+      />
+
+      {(consent === null || cookieSettingsOpen) && (
+        <CookieBanner lang={lang} onChoose={chooseConsent} onOpenPrivacy={() => setPrivacyOpen(true)} />
+      )}
 
       <LightboxModal
         isOpen={!!lightbox}
