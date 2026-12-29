@@ -13,6 +13,7 @@ import {
   Loader2,
   Sparkles,
 } from 'lucide-react';
+import { track } from '../tracking';
 
 interface ContactSectionProps {
   lang: Language;
@@ -103,6 +104,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, serviceId,
     const slow = new Promise<'slow'>((resolve) => window.setTimeout(() => resolve('slow'), 12000));
     const outcome = await Promise.race([request, slow]);
     setStatus(outcome === 'failed' ? 'error' : 'success');
+    track(outcome === 'failed' ? 'form_error' : 'generate_lead', { service_id: serviceId, click_section: 'contact' });
   };
 
   const inputClass =
@@ -259,7 +261,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, serviceId,
                       id="f-service"
                       required
                       value={serviceId}
-                      onChange={(e) => onServiceChange(e.target.value)}
+                      onChange={(e) => {
+                        track('service_select', { service_id: e.target.value, click_section: 'contact' });
+                        onServiceChange(e.target.value);
+                      }}
                       className={inputClass}
                     >
                       <option value="" disabled>—</option>
@@ -319,15 +324,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, serviceId,
                     <AlertTriangle className="w-5 h-5 shrink-0 text-red-400" />
                     <div className="space-y-2">
                       <p>{t.errorText}</p>
-                      <a
-                        href={whatsappLink(true)}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <button
+                        type="button"
+                        data-contact="whatsapp"
+                        onClick={() => window.open(whatsappLink(true), '_blank', 'noopener,noreferrer')}
                         className="inline-flex items-center gap-2 font-bold text-emerald-300 hover:underline"
                       >
                         <MessageCircle className="w-4 h-4" />
                         <span>{t.whatsapp}</span>
-                      </a>
+                      </button>
                     </div>
                   </div>
 

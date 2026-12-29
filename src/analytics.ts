@@ -1,3 +1,5 @@
+import { startTracking } from './tracking';
+
 /** Google Tag Manager is loaded only after the visitor accepts analytics cookies. */
 const GTM_ID = 'GTM-M5TSFSGZ';
 const CONSENT_KEY = 'rfcraft-consent';
@@ -36,6 +38,7 @@ export function loadTagManager(): void {
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
   document.head.appendChild(script);
+  startTracking();
 }
 
 /** When consent is withdrawn: remove the Analytics cookies and reload so the scripts stop. */
